@@ -10,9 +10,7 @@ if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_SECRET_KEY.includes('yo
   }
 }
 
-// @route   POST /api/payment/create-payment-intent
-// @desc    Create Stripe PaymentIntent
-// @access  Public
+
 router.post('/create-payment-intent', async (req, res) => {
   try {
     const { amount, currency = 'usd' } = req.body;
@@ -40,8 +38,7 @@ router.post('/create-payment-intent', async (req, res) => {
       });
     }
 
-    // Fallback Mock Mode (when user hasn't added their Stripe test key yet)
-    // Allows immediate testing of the checkout flow without crashing
+    
     const mockClientSecret = `pi_mock_${Date.now()}_secret_${Math.random().toString(36).substring(2, 9)}`;
     res.json({
       clientSecret: mockClientSecret,
@@ -55,9 +52,7 @@ router.post('/create-payment-intent', async (req, res) => {
   }
 });
 
-// @route   GET /api/payment/config
-// @desc    Provide Stripe publishable key to frontend
-// @access  Public
+
 router.get('/config', (req, res) => {
   res.json({
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
