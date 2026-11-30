@@ -13,7 +13,7 @@ if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_SECRET_KEY.includes('yo
 
 router.post('/create-payment-intent', async (req, res) => {
   try {
-    const { amount, currency = 'usd' } = req.body;
+    const { amount, currency = 'inr' } = req.body;
 
     if (!amount || amount <= 0) {
       return res.status(400).json({ message: 'Valid payment amount is required' });
